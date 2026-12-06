@@ -73,3 +73,17 @@ void fw_info(void)
         free(heap_variable);
     }
 }
+
+#include "led.h"
+#include "hardware/regs/sio.h"
+#define VECTOR_TABLE 0x10000100u
+
+void boot_info(void)
+{
+    const uint32_t *vectors = (const uint32_t *)VECTOR_TABLE;
+    uint32_t stack_top = vectors[0], reset_handler = vectors[1];
+    const volatile uint32_t *gpio_in = (const volatile uint32_t *)(SIO_BASE + SIO_GPIO_IN_OFFSET);
+    uint32_t level = (*gpio_in >> led_pin()) & 1u;
+    printf("vector table   0x%08x\n  stack top    0x%08x\n  reset        0x%08x\n  reset (even) 0x%08x\n", VECTOR_TABLE, stack_top, reset_handler, reset_handler & ~1u);
+    printf("gpio in        0x%08x\n  led bit      %u\n  gpio_get     %u\n", (unsigned)(uintptr_t)gpio_in, level, gpio_get(led_pin()));
+}
