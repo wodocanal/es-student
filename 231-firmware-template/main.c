@@ -1,22 +1,18 @@
 #include "api.h"
 #include "profiling.h"
 #include "pico/stdlib.h"
-#include "led.h"
+#include "led-task.h"
 
 int main(void) {
     stdio_init_all();
     stdio_text_protocol_init();
     profiling_init();
-    led_init();
-    uint64_t previous = time_us_64();
+    led_task_init();
     while (true) {
-        uint64_t now = time_us_64();
-        if (now - previous >= 500000) {
-            previous = now;
-            led_toggle();
-        }
+        led_task_handle();
         const command_t *command = stdio_text_protocol_handle();
         if (command) api_handle(command);
         profiling_iteration();
     }
 }
+

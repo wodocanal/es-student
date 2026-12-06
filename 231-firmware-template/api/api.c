@@ -1,3 +1,4 @@
+#include "led-task.h"
 #include "api.h"
 #include "device.h"
 #include "profiling.h"
@@ -44,7 +45,36 @@ static void calc_pi(const command_t *command) {
         sum += (i % 2 ? -1.0 : 1.0) / (2.0*i+1.0);
     printf("pi: %.9f\ntime: %llu ms\n", 4*sum, (time_us_64()-start)/1000);
 }
+static void led_command(const command_t *cmd)
+{
+    if (!strcmp(cmd->name, "led_period")) {
+        uint32_t period;
+        if (cmd->argc != 1 || !parse_u32(cmd->argv[0], &period)) {
+            puts("error: usage led_period <period_ms>");
+            return;
+        }
+        if (!period) {
+            puts("error: period_ms must be greater than 0");
+            return;
+        }
+        led_task_set_period_ms(period);
+    } else {
+        if (cmd->argc) {
+            printf("error: usage %s\n", cmd->name);
+            return;
+        }
+        if (!strcmp(cmd->name, "led_enable")) led_task_set_state(LED_STATE_ON);
+        else if (!strcmp(cmd->name, "led_disable")) led_task_set_state(LED_STATE_OFF);
+        else led_task_set_state(LED_STATE_BLINK);
+    }
+    const char *names[] = {"off", "on", "blink"};
+    printf("led: %s, period %u ms\n", names[led_task_get_state()], led_task_get_period_ms());
+}
 static const api_command_t commands[] = {
+    {"led_enable", "enable LED", led_command},
+    {"led_disable", "disable LED", led_command},
+    {"led_blink", "blink LED", led_command},
+    {"led_period", "set period in milliseconds", led_command},
     {"help", "list of commands", help},
     {"info", "device passport", info},
     {"uptime", "time since reset", uptime},
@@ -63,10 +93,11 @@ void api_handle(const command_t *command) {
     }
     for (size_t i=0; i<count_of(commands); ++i) {
         if (strcmp(command->name, commands[i].name)) continue;
-        if (command->argc && commands[i].callback != calc_pi)
+        if (command->argc && commands[i].callback != calc_pi && commands[i].callback != led_command)
             printf("error: usage %s\n", command->name);
         else commands[i].callback(command);
         return;
     }
     printf("error: unknown command '%s', try help\n", command->name);
 }
+
