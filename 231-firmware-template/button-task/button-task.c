@@ -1,3 +1,4 @@
+#include "systime/systime.h"
 #include "button-task.h"
 #include "led-task.h"
 #include "pico/stdlib.h"
@@ -21,13 +22,13 @@ void button_task_handle(void)
     switch (state) {
     case STABLE:
         if (sample != pressed) {
-            changed_us = time_us_64();
+            changed_us = systime_us();
             state = SETTLING;
         }
         break;
     case SETTLING:
         if (sample == pressed) state = STABLE;
-        else if (time_us_64() - changed_us >= 20000) {
+        else if (systime_us() - changed_us >= 20000) {
             state = STABLE;
             pressed = sample;
             if (pressed) {

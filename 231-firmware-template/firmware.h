@@ -1,0 +1,8 @@
+#pragma once
+#define DEVICE_NAME "es-instrument"
+#define FIRMWARE_VERSION "1.0.0"
+
+#define DEVICE_PROJECT "231-firmware-template"
+#define DEVICE_REPO "https://github.com/wodocanal/es-student"
+
+

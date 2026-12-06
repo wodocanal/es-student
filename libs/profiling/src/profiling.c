@@ -1,4 +1,4 @@
-#include "profiling.h"
+#include "profiling/profiling.h"
 #include "pico/time.h"
 static struct stopwatch {
     const char *name;
@@ -8,15 +8,15 @@ static struct stopwatch {
 
 void profiling_stopwatch_init(uint32_t id, const char *name)
 {
-    if (id < PROFILING_CAPACITY) watches[id] = (struct stopwatch){.name=name};
+    if (PROFILING_ENABLED && id < PROFILING_CAPACITY) watches[id] = (struct stopwatch){.name=name};
 }
 void profiling_start(uint32_t id)
 {
-    if (id < PROFILING_CAPACITY) watches[id].start = time_us_32();
+    if (PROFILING_ENABLED && id < PROFILING_CAPACITY) watches[id].start = time_us_32();
 }
 void profiling_stop(uint32_t id)
 {
-    if (id >= PROFILING_CAPACITY) return;
+    if (!PROFILING_ENABLED || id >= PROFILING_CAPACITY) return;
     struct stopwatch *watch = &watches[id];
     uint32_t elapsed = time_us_32() - watch->start;
     watch->count++;
@@ -25,7 +25,7 @@ void profiling_stop(uint32_t id)
 }
 bool profiling_get(uint32_t id, profiling_result_t *result)
 {
-    if (id >= PROFILING_CAPACITY || !watches[id].name) return false;
+    if (!PROFILING_ENABLED || id >= PROFILING_CAPACITY || !watches[id].name) return false;
     const struct stopwatch *watch = &watches[id];
     *result = (profiling_result_t){watch->name, watch->count,
         watch->count ? (double)watch->total / watch->count : 0, watch->maximum};
@@ -37,3 +37,4 @@ void profiling_reset(void)
         watches[i].count = watches[i].total = watches[i].maximum = 0;
     }
 }
+

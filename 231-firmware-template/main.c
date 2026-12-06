@@ -1,9 +1,10 @@
-#include "device.h"
-#include "log.h"
+#include "firmware.h"
+#include "device/device.h"
+#include "logging/log.h"
 #include "pi-task.h"
 #include "button-task.h"
 #include "api.h"
-#include "profiling.h"
+#include "profiling/profiling.h"
 #include "pico/stdlib.h"
 #include "led-task.h"
 
@@ -38,6 +39,7 @@ int main(void) {
         profiling_stop(LOOP);
     }
 }
+
 
 
 

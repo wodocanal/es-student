@@ -1,6 +1,9 @@
 #pragma once
 #include <stdbool.h>
 #include <stdint.h>
+#ifndef PROFILING_ENABLED
+#define PROFILING_ENABLED 1
+#endif
 #define PROFILING_CAPACITY 5
 typedef struct {
     const char *name;
@@ -13,3 +16,4 @@ void profiling_start(uint32_t id);
 void profiling_stop(uint32_t id);
 bool profiling_get(uint32_t id, profiling_result_t *result);
 void profiling_reset(void);
+

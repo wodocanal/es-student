@@ -1,9 +1,11 @@
+#include "firmware.h"
+#include "systime/systime.h"
 #include "pi-task.h"
 #include "button-task.h"
 #include "led-task.h"
 #include "api.h"
-#include "device.h"
-#include "profiling.h"
+#include "device/device.h"
+#include "profiling/profiling.h"
 #include "pico/stdlib.h"
 #include <errno.h>
 #include <stdio.h>
@@ -25,8 +27,12 @@ static void info(const command_t *command) {
     printf("chip: manufacturer 0x%03x, part 0x%04x, revision %u\npico-sdk: %s\n",
            (unsigned)d.manufacturer, (unsigned)d.part, (unsigned)d.revision, d.sdk);
 }
-static void uptime(const command_t *command) { printf("uptime: %llu ms\n", time_us_64()/1000); }
+static void uptime(const command_t *command) { printf("uptime: %llu ms\n", systime_us()/1000); }
 static void profile(const command_t *command) {
+    if (!PROFILING_ENABLED) {
+        puts("profiling is disabled in this build");
+        return;
+    }
     profiling_result_t result;
     for (unsigned i=0; profiling_get(i, &result); ++i)
         printf("%-10s count %llu mean %.2f us max %u us\n", result.name,
@@ -126,6 +132,7 @@ void api_handle(const command_t *command) {
     }
     printf("error: unknown command '%s', try help\n", command->name);
 }
+
 
 
 
