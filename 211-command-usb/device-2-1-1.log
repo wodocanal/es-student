@@ -1,0 +1,28 @@
+задание: 2.1.1
+проект: 211-command-usb
+устройство: 2e8a:000a
+серийный номер: E6637C05E760A026
+порт: COM3
+начало: 2026-12-06T23:24:34
+   0.000 --> enable
+   0.141 <-- enable
+   0.141 <-- dbg read_line:67 got enable
+   0.141 <-- inf handle_command:38 led on
+   2.172 --> disable
+   2.313 <-- disable
+   2.313 <-- dbg read_line:67 got disable
+   2.313 <-- inf handle_command:43 led off
+   4.328 --> info
+   4.422 <-- info
+   4.422 <-- dbg read_line:67 got info
+   4.422 <-- pico-sdk: 2.3.0
+   4.422 <-- project: 211-command-usb
+   4.422 <-- repo: https://github.com/wodocanal/es-student
+   4.422 <-- board: pico
+   4.422 <-- serial: E6637C05E760A026
+   4.422 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   6.438 --> nosuchcommand
+   6.719 <-- nosuchcommand
+   6.719 <-- dbg read_line:67 got nosuchcommand
+   6.719 <-- err handle_command:47 unknown command: nosuchcommand
+итог: отправлено команд 4, принято строк 17
