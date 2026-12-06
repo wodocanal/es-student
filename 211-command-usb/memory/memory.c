@@ -41,3 +41,35 @@ void mem_info(void)
     printf("  ram used %u = data %u + bss %u\n", data+bss, data, bss);
     printf("  ram free %u for heap and %u for stack\n", heap, stack);
 }
+
+#include "command.h"
+#include "device.h"
+#include <stdlib.h>
+
+int main(void);
+uint32_t data_variable = 100;
+uint32_t bss_variable;
+
+void fw_info(void)
+{
+    uint32_t stack_variable = 1946;
+    uint32_t *heap_variable = malloc(sizeof(*heap_variable));
+    ++data_variable;
+    ++bss_variable;
+    puts("object          address     value");
+    printf("main            0x%08x  0x%04x\n", (unsigned)(uintptr_t)main, *(const uint16_t *)((uintptr_t)main & ~1u));
+    printf("fw_info         0x%08x  0x%04x\n", (unsigned)(uintptr_t)fw_info, *(const uint16_t *)((uintptr_t)fw_info & ~1u));
+    printf("commands        0x%08x\n", (unsigned)(uintptr_t)commands);
+    for (uint i=0; i<command_count; ++i)
+        printf("- %-13s 0x%08x\n", commands[i].name, (unsigned)(uintptr_t)commands[i].handler);
+    printf("DEVICE_PROJECT  0x%08x  %s\n", (unsigned)(uintptr_t)DEVICE_PROJECT, DEVICE_PROJECT);
+    printf("DEVICE_BOARD    0x%08x  %s\n", (unsigned)(uintptr_t)DEVICE_BOARD, DEVICE_BOARD);
+    printf("data_variable   0x%08x  %u\n", (unsigned)(uintptr_t)&data_variable, data_variable);
+    printf("bss_variable    0x%08x  %u\n", (unsigned)(uintptr_t)&bss_variable, bss_variable);
+    printf("stack_variable  0x%08x  %u\n", (unsigned)(uintptr_t)&stack_variable, stack_variable);
+    if (heap_variable != NULL) {
+        *heap_variable = 1951;
+        printf("heap_variable   0x%08x  %u\n", (unsigned)(uintptr_t)heap_variable, *heap_variable);
+        free(heap_variable);
+    }
+}

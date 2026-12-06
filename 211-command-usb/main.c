@@ -57,12 +57,15 @@ const struct command_t commands[] = {
     { "info", cmd_info },
     { "version", cmd_version },
     { "mem_info", mem_info },
+    { "fw_info", fw_info },
     { "ping", cmd_ping },
 };
 
+const uint command_count = sizeof(commands) / sizeof(commands[0]);
+
 void handle_command(const char *command)
 {
-    for (uint i = 0; i < COMMAND_COUNT; i++)
+    for (uint i = 0; i < command_count; i++)
     {
         if (strcmp(command, commands[i].name) == 0)
         {
