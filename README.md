@@ -8,3 +8,4 @@
 ![2.3.1](https://github.com/wodocanal/es-student/actions/workflows/check-2-3-1.yml/badge.svg)
 ![2.3.2](https://github.com/wodocanal/es-student/actions/workflows/check-2-3-2.yml/badge.svg)
 ![2.3.3](https://github.com/wodocanal/es-student/actions/workflows/check-2-3-3.yml/badge.svg)
+![2.3.4](https://github.com/wodocanal/es-student/actions/workflows/check-2-3-4.yml/badge.svg)

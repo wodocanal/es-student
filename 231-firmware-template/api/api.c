@@ -1,3 +1,4 @@
+#include "pi-task.h"
 #include "button-task.h"
 #include "led-task.h"
 #include "api.h"
@@ -34,17 +35,24 @@ static bool parse_u32(const char *text, uint32_t *value) {
     *value = result;
     return true;
 }
-static void calc_pi(const command_t *command) {
+static void pi_start(const command_t *command)
+{
     uint32_t terms = 1000000;
-    if (command->argc > 1 || (command->argc && !parse_u32(command->argv[0], &terms)) || !terms) {
-        puts("error: usage calc_pi [terms]");
-        return;
+    if (command->argc > 1 || (command->argc && !parse_u32(command->argv[0], &terms)))
+        puts("error: usage pi_start [<terms>]");
+    else if (!terms) puts("error: terms must be greater than 0");
+    else if (!pi_task_start(terms)) puts("error: pi is busy");
+    else printf("pi: started, %u terms\n", (unsigned)terms);
+}
+static void pi_result(const command_t *command)
+{
+    double value;
+    uint32_t ms;
+    switch (pi_task_get_result(&value, &ms)) {
+    case PI_RUNNING: puts("pi: running"); break;
+    case PI_READY: printf("pi: %.9f in %u ms\n", value, (unsigned)ms); break;
+    default: puts("pi: not started");
     }
-    uint64_t start = time_us_64();
-    double sum = 0;
-    for (uint32_t i=0; i<terms; ++i)
-        sum += (i % 2 ? -1.0 : 1.0) / (2.0*i+1.0);
-    printf("pi: %.9f\ntime: %llu ms\n", 4*sum, (time_us_64()-start)/1000);
 }
 static void led_command(const command_t *cmd)
 {
@@ -85,7 +93,8 @@ static const api_command_t commands[] = {
     {"help", "list of commands", help},
     {"info", "device passport", info},
     {"uptime", "time since reset", uptime},
-    {"calc_pi", "calculate pi: calc_pi [terms]", calc_pi},
+    {"pi_start", "start calculation", pi_start},
+    {"pi", "calculation result", pi_result},
     {"main_time_exec", "superloop iteration: average and maximum", profile},
     {"main_time_reset", "reset maximum iteration", reset},
 };
@@ -100,12 +109,13 @@ void api_handle(const command_t *command) {
     }
     for (size_t i=0; i<count_of(commands); ++i) {
         if (strcmp(command->name, commands[i].name)) continue;
-        if (command->argc && commands[i].callback != calc_pi && commands[i].callback != led_command)
+        if (command->argc && commands[i].callback != pi_start && commands[i].callback != led_command)
             printf("error: usage %s\n", command->name);
         else commands[i].callback(command);
         return;
     }
     printf("error: unknown command '%s', try help\n", command->name);
 }
+
 
 
