@@ -58,6 +58,7 @@ const struct command_t commands[] = {
     { "version", cmd_version },
     { "mem_info", mem_info },
     { "fw_info", fw_info },
+    { "dev_info", dev_info },
     { "ping", cmd_ping },
 };
 
