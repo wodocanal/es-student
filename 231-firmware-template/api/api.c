@@ -17,14 +17,24 @@ typedef struct {
 } api_command_t;
 
 static void help(const command_t *command);
-static void info(const command_t *command) { device_info(); }
+static void info(const command_t *command) {
+    device_info_t d;
+    device_get_info(&d);
+    printf("name: %s\nversion: %s\nproject: %s\nrepo: %s\nboard: %s\nserial: %s\n",
+           DEVICE_NAME, FIRMWARE_VERSION, DEVICE_PROJECT, DEVICE_REPO, d.board, d.serial);
+    printf("chip: manufacturer 0x%03x, part 0x%04x, revision %u\npico-sdk: %s\n",
+           (unsigned)d.manufacturer, (unsigned)d.part, (unsigned)d.revision, d.sdk);
+}
 static void uptime(const command_t *command) { printf("uptime: %llu ms\n", time_us_64()/1000); }
 static void profile(const command_t *command) {
-    printf("iteration avg %.2f us, max %u us\n", profiling_avg_us(), (unsigned)profiling_max_us());
+    profiling_result_t result;
+    for (unsigned i=0; profiling_get(i, &result); ++i)
+        printf("%-10s count %llu mean %.2f us max %u us\n", result.name,
+               result.count, result.mean_us, (unsigned)result.max_us);
 }
 static void reset(const command_t *command) {
-    profiling_reset_max();
-    puts("max reset");
+    profiling_reset();
+    puts("profiling reset");
 }
 static bool parse_u32(const char *text, uint32_t *value) {
     if (*text < '0' || *text > '9') return false;
@@ -95,8 +105,8 @@ static const api_command_t commands[] = {
     {"uptime", "time since reset", uptime},
     {"pi_start", "start calculation", pi_start},
     {"pi", "calculation result", pi_result},
-    {"main_time_exec", "superloop iteration: average and maximum", profile},
-    {"main_time_reset", "reset maximum iteration", reset},
+    {"profiling", "superloop iteration: average and maximum", profile},
+    {"profiling_reset", "reset maximum iteration", reset},
 };
 static void help(const command_t *command) {
     for (size_t i=0; i<count_of(commands); ++i)
@@ -116,6 +126,7 @@ void api_handle(const command_t *command) {
     }
     printf("error: unknown command '%s', try help\n", command->name);
 }
+
 
 
 

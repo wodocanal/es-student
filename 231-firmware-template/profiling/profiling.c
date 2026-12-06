@@ -1,35 +1,39 @@
 #include "profiling.h"
-#include "pico/stdlib.h"
-// At ~2 us per iteration, N = 2^19 samples covers about one second.
-#define AVG_SHIFT 19
-#define FRACTION_SHIFT 8
+#include "pico/time.h"
+static struct stopwatch {
+    const char *name;
+    uint64_t count, total;
+    uint32_t start, maximum;
+} watches[PROFILING_CAPACITY];
 
-static uint64_t avg_sum = 0;
-static uint32_t previous_us = 0;
-static uint32_t max_us = 0;
-
-void profiling_init(void)
+void profiling_stopwatch_init(uint32_t id, const char *name)
 {
-    previous_us = time_us_32();
+    if (id < PROFILING_CAPACITY) watches[id] = (struct stopwatch){.name=name};
 }
-
-void profiling_iteration(void)
+void profiling_start(uint32_t id)
 {
-    uint32_t now_us = time_us_32();
-    uint32_t iteration_us = now_us - previous_us;
-    previous_us = now_us;
-
-    if (iteration_us > max_us)
-    {
-        max_us = iteration_us;
+    if (id < PROFILING_CAPACITY) watches[id].start = time_us_32();
+}
+void profiling_stop(uint32_t id)
+{
+    if (id >= PROFILING_CAPACITY) return;
+    struct stopwatch *watch = &watches[id];
+    uint32_t elapsed = time_us_32() - watch->start;
+    watch->count++;
+    watch->total += elapsed;
+    if (elapsed > watch->maximum) watch->maximum = elapsed;
+}
+bool profiling_get(uint32_t id, profiling_result_t *result)
+{
+    if (id >= PROFILING_CAPACITY || !watches[id].name) return false;
+    const struct stopwatch *watch = &watches[id];
+    *result = (profiling_result_t){watch->name, watch->count,
+        watch->count ? (double)watch->total / watch->count : 0, watch->maximum};
+    return true;
+}
+void profiling_reset(void)
+{
+    for (unsigned i=0; i<PROFILING_CAPACITY; ++i) {
+        watches[i].count = watches[i].total = watches[i].maximum = 0;
     }
-
-    avg_sum = avg_sum - (avg_sum >> AVG_SHIFT) + ((uint64_t)iteration_us << FRACTION_SHIFT);
 }
-float profiling_avg_us(void)
-{
-    return (float)(avg_sum >> AVG_SHIFT) / (1 << FRACTION_SHIFT);
-}
-
-uint32_t profiling_max_us(void) { return max_us; }
-void profiling_reset_max(void) { max_us = 0; }
