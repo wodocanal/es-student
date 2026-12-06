@@ -5,13 +5,13 @@
 #include "button-task.h"
 #include "api.h"
 #include "profiling/profiling.h"
-#include "pico/stdlib.h"
+#include "platform.h"
 #include "led-task.h"
 
 enum stopwatch_id { LOOP, COMMAND, LED, BUTTON, PI };
 
 int main(void) {
-    stdio_init_all();
+    platform_init();
     stdio_text_protocol_init();
     LOG_INF("%s %s\n", DEVICE_NAME, FIRMWARE_VERSION);
     profiling_stopwatch_init(LOOP, "loop");
@@ -20,7 +20,7 @@ int main(void) {
     profiling_stopwatch_init(BUTTON, "button");
     profiling_stopwatch_init(PI, "pi");
     led_task_init();
-    button_task_init();
+    button_task_init(led_task_next_state);
     while (true) {
         profiling_start(LOOP);
         profiling_start(LED);
@@ -39,8 +39,3 @@ int main(void) {
         profiling_stop(LOOP);
     }
 }
-
-
-
-
-

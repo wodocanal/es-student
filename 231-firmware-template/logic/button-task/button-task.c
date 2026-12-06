@@ -1,24 +1,21 @@
-#include "systime/systime.h"
 #include "button-task.h"
-#include "led-task.h"
-#include "pico/stdlib.h"
+#include "systime/systime.h"
+#include "platform.h"
 
 enum debounce_state { STABLE, SETTLING };
 static enum debounce_state state;
 static bool pressed;
 static uint32_t presses;
 static uint64_t changed_us;
-static const uint button_pin = 15;
+static void (*notify_press)(void);
 
-void button_task_init(void)
+void button_task_init(void (*on_press)(void))
 {
-    gpio_init(button_pin);
-    gpio_set_dir(button_pin, GPIO_IN);
-    gpio_pull_up(button_pin);
+    notify_press = on_press;
 }
 void button_task_handle(void)
 {
-    bool sample = !gpio_get(button_pin);
+    bool sample = platform_button_read();
     switch (state) {
     case STABLE:
         if (sample != pressed) {
@@ -33,7 +30,7 @@ void button_task_handle(void)
             pressed = sample;
             if (pressed) {
                 ++presses;
-                led_task_next_state();
+                if (notify_press) notify_press();
             }
         }
         break;

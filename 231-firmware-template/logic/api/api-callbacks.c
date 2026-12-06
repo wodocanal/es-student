@@ -1,3 +1,4 @@
+#include "api-commands.h"
 #include "firmware.h"
 #include "systime/systime.h"
 #include "pi-task.h"
@@ -6,19 +7,11 @@
 #include "api.h"
 #include "device/device.h"
 #include "profiling/profiling.h"
-#include "pico/stdlib.h"
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct {
-    const char *name;
-    const char *help;
-    void (*callback)(const command_t *);
-} api_command_t;
-
-static void help(const command_t *command);
 static void info(const command_t *command) {
     device_info_t d;
     device_get_info(&d);
@@ -100,40 +93,18 @@ static void button_status(const command_t *command)
     printf("button: %s, presses %u\n", button_task_is_pressed() ? "pressed" : "released",
            (unsigned)button_task_get_press_count());
 }
-static const api_command_t commands[] = {
-    {"led_enable", "enable LED", led_command},
-    {"led_disable", "disable LED", led_command},
-    {"led_blink", "blink LED", led_command},
-    {"led_period", "set period in milliseconds", led_command},
+const api_command_t commands[] = {
+    {"led_enable", "enable LED", led_command, true},
+    {"led_disable", "disable LED", led_command, true},
+    {"led_blink", "blink LED", led_command, true},
+    {"led_period", "set period in milliseconds", led_command, true},
     {"button", "button state and press count", button_status},
-    {"help", "list of commands", help},
     {"info", "device passport", info},
     {"uptime", "time since reset", uptime},
-    {"pi_start", "start calculation", pi_start},
+    {"pi_start", "start calculation", pi_start, true},
     {"pi", "calculation result", pi_result},
     {"profiling", "superloop iteration: average and maximum", profile},
     {"profiling_reset", "reset maximum iteration", reset},
 };
-static void help(const command_t *command) {
-    for (size_t i=0; i<count_of(commands); ++i)
-        printf("%-16s %s\n", commands[i].name, commands[i].help);
-}
-void api_handle(const command_t *command) {
-    if (command->truncated) {
-        puts("error: command longer than 63 characters or 4 arguments");
-        return;
-    }
-    for (size_t i=0; i<count_of(commands); ++i) {
-        if (strcmp(command->name, commands[i].name)) continue;
-        if (command->argc && commands[i].callback != pi_start && commands[i].callback != led_command)
-            printf("error: usage %s\n", command->name);
-        else commands[i].callback(command);
-        return;
-    }
-    printf("error: unknown command '%s', try help\n", command->name);
-}
 
-
-
-
-
+const size_t command_count = sizeof(commands) / sizeof(commands[0]);
