@@ -31,3 +31,9 @@ target_include_directories(${PROJECT_NAME} PRIVATE led)
 
 target_sources(${PROJECT_NAME} PRIVATE logging/log.c)
 target_include_directories(${PROJECT_NAME} PRIVATE logging)
+
+target_sources(${PROJECT_NAME} PRIVATE device/device.c)
+target_include_directories(${PROJECT_NAME} PRIVATE device)
+
+target_link_libraries(${PROJECT_NAME} pico_unique_id)
+target_compile_definitions(${PROJECT_NAME} PRIVATE DEVICE_BOARD="${PICO_BOARD}")

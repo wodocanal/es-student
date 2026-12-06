@@ -1,3 +1,4 @@
+#include "device.h"
 #include "log.h"
 #include "pico/stdlib.h"
 #include "led.h"
@@ -17,7 +18,11 @@ bool get_button_debounce(uint pin)
 
 void handle_command(int command)
 {
-    if (command == 'v')
+    if (command == 'i')
+    {
+        device_info();
+    }
+    else if (command == 'v')
     {
         log_version();
     }
