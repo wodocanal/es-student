@@ -1,5 +1,6 @@
 #include <string.h>
 #include "command.h"
+#include "profiling.h"
 #include "clock.h"
 #include "memory.h"
 #include "device.h"
@@ -68,6 +69,17 @@ void cmd_calc_pi(void)
     printf("time: %llu ms\n", spent_us / 1000);
 }
 
+static void main_time_exec(void)
+{
+    printf("iteration avg %.2f us, max %u us\n", profiling_avg_us(), (unsigned)profiling_max_us());
+}
+
+static void main_time_reset(void)
+{
+    profiling_reset_max();
+    puts("max reset");
+}
+
 const struct command_t commands[] = {
     { "info", cmd_info },
     { "version", cmd_version },
@@ -78,6 +90,8 @@ const struct command_t commands[] = {
     { "clk_info", clk_info },
     { "uptime", uptime },
     { "calc_pi", cmd_calc_pi },
+    { "main_time_exec", main_time_exec },
+    { "main_time_reset", main_time_reset },
     { "ping", cmd_ping },
 };
 
@@ -139,8 +153,10 @@ int main(void)
 
     led_init();
 
+    profiling_init();
     while (1)
     {
+        profiling_iteration();
         blink();
         read_line();
     }

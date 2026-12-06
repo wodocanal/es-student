@@ -13,6 +13,7 @@ add_executable(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/main.c
     memory/memory.c
     clock/clock.c
+    profiling/profiling.c
     led/led.c
     logging/log.c
     device/device.c
@@ -43,3 +44,5 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE DEVICE_BOARD="${PICO_BOARD}")
 target_include_directories(${PROJECT_NAME} PRIVATE memory .)
 
 target_include_directories(${PROJECT_NAME} PRIVATE clock)
+
+target_include_directories(${PROJECT_NAME} PRIVATE profiling)
