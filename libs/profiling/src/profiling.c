@@ -10,6 +10,7 @@ void profiling_stopwatch_init(uint32_t id, const char *name)
 {
     if (PROFILING_ENABLED && id < PROFILING_CAPACITY) watches[id] = (struct stopwatch){.name=name};
 }
+#if PROFILING_ENABLED
 void profiling_start(uint32_t id)
 {
     if (PROFILING_ENABLED && id < PROFILING_CAPACITY) watches[id].start = time_us_32();
@@ -23,6 +24,7 @@ void profiling_stop(uint32_t id)
     watch->total += elapsed;
     if (elapsed > watch->maximum) watch->maximum = elapsed;
 }
+#endif
 bool profiling_get(uint32_t id, profiling_result_t *result)
 {
     if (!PROFILING_ENABLED || id >= PROFILING_CAPACITY || !watches[id].name) return false;
@@ -37,4 +39,5 @@ void profiling_reset(void)
         watches[i].count = watches[i].total = watches[i].maximum = 0;
     }
 }
+
 
