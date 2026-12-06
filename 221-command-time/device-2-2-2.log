@@ -1,0 +1,63 @@
+задание: 2.2.2
+проект: 221-command-time
+устройство: 2e8a:000a
+серийный номер: E6637C05E760A026
+порт: COM3
+начало: 2026-12-06T23:28:31
+   0.000 --> uptime
+   0.000 <-- uptime
+   0.000 <-- dbg read_line:97 got uptime
+   0.000 <-- uptime: 2959 ms
+   0.406 --> boot_info
+   0.406 <-- boot_info
+   0.406 <-- dbg read_line:97 got boot_info
+   0.406 <-- vector table   0x10000100
+   0.406 <-- stack top    0x20042000
+   0.406 <-- reset        0x100001f7
+   0.406 <-- reset (even) 0x100001f6
+   0.406 <-- gpio in        0xd0000004
+   0.406 <-- led bit      0
+   0.406 <-- gpio_get     0
+   0.828 --> uptime
+   0.828 <-- uptime
+   0.828 <-- dbg read_line:97 got uptime
+   0.828 <-- uptime: 3786 ms
+   1.234 --> boot_info
+   1.234 <-- boot_info
+   1.234 <-- dbg read_line:97 got boot_info
+   1.234 <-- vector table   0x10000100
+   1.234 <-- stack top    0x20042000
+   1.234 <-- reset        0x100001f7
+   1.234 <-- reset (even) 0x100001f6
+   1.234 <-- gpio in        0xd0000004
+   1.234 <-- led bit      0
+   1.234 <-- gpio_get     0
+   1.671 --> uptime
+   1.671 <-- uptime
+   1.671 <-- dbg read_line:97 got uptime
+   1.671 <-- uptime: 4632 ms
+   2.093 --> boot_info
+   2.093 <-- boot_info
+   2.093 <-- dbg read_line:97 got boot_info
+   2.093 <-- vector table   0x10000100
+   2.093 <-- stack top    0x20042000
+   2.093 <-- reset        0x100001f7
+   2.093 <-- reset (even) 0x100001f6
+   2.093 <-- gpio in        0xd0000004
+   2.093 <-- led bit      0
+   2.093 <-- gpio_get     0
+   2.500 --> uptime
+   2.500 <-- uptime
+   2.500 <-- dbg read_line:97 got uptime
+   2.500 <-- uptime: 5469 ms
+   2.921 --> boot_info
+   2.921 <-- boot_info
+   2.921 <-- dbg read_line:97 got boot_info
+   2.921 <-- vector table   0x10000100
+   2.921 <-- stack top    0x20042000
+   2.921 <-- reset        0x100001f7
+   2.921 <-- reset (even) 0x100001f6
+   2.921 <-- gpio in        0xd0000004
+   2.921 <-- led bit      1
+   2.921 <-- gpio_get     1
+итог: отправлено команд 8, принято строк 48

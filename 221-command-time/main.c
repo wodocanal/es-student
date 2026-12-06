@@ -7,35 +7,9 @@
 #include "pico/stdlib.h"
 #include "led.h"
 
-const uint BUTTON_PIN = 15;
-const uint DEBOUNCE_MS = 20;
-
-bool get_button_debounce(uint pin)
-{
-    static bool stable = true;
-    bool first = gpio_get(pin);
-    sleep_ms(DEBOUNCE_MS);
-    if (first == gpio_get(pin))
-        stable = first;
-    return stable;
-}
-
 #define LINE_SIZE 32
-
 char line[LINE_SIZE];
 uint line_length = 0;
-
-static void cmd_enable(void)
-{
-    led_set(true);
-    LOG_INF("led on\n");
-}
-
-static void cmd_disable(void)
-{
-    led_set(false);
-    LOG_INF("led off\n");
-}
 
 static void cmd_info(void)
 {
@@ -52,9 +26,27 @@ static void cmd_ping(void)
     printf("pong\n");
 }
 
+void uptime(void)
+{
+    printf("uptime: %llu ms\n", time_us_64() / 1000);
+}
+
+const uint BLINK_HALF_PERIOD_MS = 500;
+
+uint64_t last_toggle_us = 0;
+
+void blink(void)
+{
+    uint64_t now_us = time_us_64();
+
+    if (now_us - last_toggle_us >= BLINK_HALF_PERIOD_MS * 1000)
+    {
+        last_toggle_us = now_us;
+        led_toggle();
+    }
+}
+
 const struct command_t commands[] = {
-    { "enable", cmd_enable },
-    { "disable", cmd_disable },
     { "info", cmd_info },
     { "version", cmd_version },
     { "mem_info", mem_info },
@@ -62,6 +54,7 @@ const struct command_t commands[] = {
     { "dev_info", dev_info },
     { "boot_info", boot_info },
     { "clk_info", clk_info },
+    { "uptime", uptime },
     { "ping", cmd_ping },
 };
 
@@ -123,24 +116,9 @@ int main(void)
 
     led_init();
 
-    gpio_init(BUTTON_PIN);
-    gpio_set_dir(BUTTON_PIN, GPIO_IN);
-    gpio_pull_up(BUTTON_PIN);
-
-    bool previous = true;
-
     while (1)
     {
-        bool current = get_button_debounce(BUTTON_PIN);
-
-        if (previous == true && current == false)
-        {
-            led_toggle();
-            LOG_INF("led %s\n", led_is_on() ? "on" : "off");
-        }
-
-        previous = current;
-
+        blink();
         read_line();
     }
 }
