@@ -1,3 +1,4 @@
+#include "button-task.h"
 #include "led-task.h"
 #include "api.h"
 #include "device.h"
@@ -18,7 +19,7 @@ static void help(const command_t *command);
 static void info(const command_t *command) { device_info(); }
 static void uptime(const command_t *command) { printf("uptime: %llu ms\n", time_us_64()/1000); }
 static void profile(const command_t *command) {
-    printf("iteration avg %.2f us, max %u us\n", profiling_avg_us(), profiling_max_us());
+    printf("iteration avg %.2f us, max %u us\n", profiling_avg_us(), (unsigned)profiling_max_us());
 }
 static void reset(const command_t *command) {
     profiling_reset_max();
@@ -68,13 +69,19 @@ static void led_command(const command_t *cmd)
         else led_task_set_state(LED_STATE_BLINK);
     }
     const char *names[] = {"off", "on", "blink"};
-    printf("led: %s, period %u ms\n", names[led_task_get_state()], led_task_get_period_ms());
+    printf("led: %s, period %u ms\n", names[led_task_get_state()], (unsigned)led_task_get_period_ms());
+}
+static void button_status(const command_t *command)
+{
+    printf("button: %s, presses %u\n", button_task_is_pressed() ? "pressed" : "released",
+           (unsigned)button_task_get_press_count());
 }
 static const api_command_t commands[] = {
     {"led_enable", "enable LED", led_command},
     {"led_disable", "disable LED", led_command},
     {"led_blink", "blink LED", led_command},
     {"led_period", "set period in milliseconds", led_command},
+    {"button", "button state and press count", button_status},
     {"help", "list of commands", help},
     {"info", "device passport", info},
     {"uptime", "time since reset", uptime},
@@ -100,4 +107,5 @@ void api_handle(const command_t *command) {
     }
     printf("error: unknown command '%s', try help\n", command->name);
 }
+
 

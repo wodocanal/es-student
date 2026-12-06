@@ -38,3 +38,7 @@ void led_task_set_period_ms(uint32_t ms)
     period_ms = ms;
     last_toggle_us = time_us_64();
 }
+void led_task_next_state(void)
+{
+    led_task_set_state((state + 1) % 3);
+}
