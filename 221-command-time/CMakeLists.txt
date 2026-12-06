@@ -45,4 +45,4 @@ target_include_directories(${PROJECT_NAME} PRIVATE memory .)
 
 target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/clock)
 
-target_include_directories(${PROJECT_NAME} PRIVATE profiling)
+target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/profiling)
