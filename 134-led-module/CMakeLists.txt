@@ -28,3 +28,6 @@ pico_enable_stdio_uart(${PROJECT_NAME} 0)
 
 target_sources(${PROJECT_NAME} PRIVATE led/led.c)
 target_include_directories(${PROJECT_NAME} PRIVATE led)
+
+target_sources(${PROJECT_NAME} PRIVATE logging/log.c)
+target_include_directories(${PROJECT_NAME} PRIVATE logging)
