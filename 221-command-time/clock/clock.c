@@ -1,4 +1,5 @@
 #include "clock.h"
+#include "pico/time.h"
 #include "hardware/clocks.h"
 #include <stdio.h>
 
@@ -36,3 +37,8 @@ static void clk_sys_set(uint32_t khz)
 
 void clk_sys_low(void) { clk_sys_set(CLK_SYS_LOW_KHZ); }
 void clk_sys_default(void) { clk_sys_set(SYS_CLK_KHZ); }
+
+void uptime(void)
+{
+    printf("uptime: %llu ms\n", time_us_64() / 1000);
+}

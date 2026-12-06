@@ -27,10 +27,7 @@ static void cmd_ping(void)
     printf("pong\n");
 }
 
-void uptime(void)
-{
-    printf("uptime: %llu ms\n", time_us_64() / 1000);
-}
+
 
 const uint BLINK_HALF_PERIOD_MS = 500;
 
