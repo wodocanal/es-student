@@ -43,6 +43,6 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE DEVICE_BOARD="${PICO_BOARD}")
 
 target_include_directories(${PROJECT_NAME} PRIVATE memory .)
 
-target_include_directories(${PROJECT_NAME} PRIVATE clock)
+target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/clock)
 
 target_include_directories(${PROJECT_NAME} PRIVATE profiling)
