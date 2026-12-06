@@ -47,3 +47,4 @@ void led_task_next_period(void)
     uint32_t next = period_ms == 250 ? 500 : period_ms == 500 ? 1000 : 250;
     led_task_set_period_ms(next);
 }
+void led_task_blink(void) { led_task_set_state(LED_STATE_BLINK); }

@@ -20,8 +20,8 @@ int main(void) {
     profiling_stopwatch_init(BUTTON, "button");
     profiling_stopwatch_init(PI, "pi");
     led_task_init();
-    button_task_init(0, led_task_next_state);
-    button_task_init(1, led_task_next_period);
+    button_task_init(0, led_task_next_state, led_task_blink);
+    button_task_init(1, led_task_next_period, 0);
     while (true) {
         profiling_start(LOOP);
         profiling_start(LED);
@@ -41,5 +41,7 @@ int main(void) {
         profiling_stop(LOOP);
     }
 }
+
+
 
 
