@@ -22,6 +22,18 @@ void set_led(bool on)
     printf("led %s\n", on ? "on" : "off");
 }
 
+bool handle_command(int command, bool led)
+{
+    if (command == 'e' || command == 'd')
+    {
+        led = command == 'e';
+        set_led(led);
+    }
+    else
+        printf("unknown command: %c\n", command);
+    return led;
+}
+
 int main(void)
 {
     stdio_init_all();
@@ -42,5 +54,8 @@ int main(void)
             set_led(led);
         }
         previous = current;
+        int command = getchar_timeout_us(0);
+        if (command != PICO_ERROR_TIMEOUT)
+            led = handle_command(command, led);
     }
 }
