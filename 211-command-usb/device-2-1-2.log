@@ -1,0 +1,32 @@
+задание: 2.1.2
+проект: 211-command-usb
+устройство: 2e8a:000a
+серийный номер: E6637C05E760A026
+порт: COM3
+начало: 2026-12-06T23:24:59
+   0.000 --> enable
+   0.141 <-- enable
+   0.141 <-- dbg read_line:95 got enable
+   0.141 <-- inf cmd_enable:29 led on
+   2.187 --> disable
+   2.344 <-- disable
+   2.344 <-- dbg read_line:95 got disable
+   2.344 <-- inf cmd_disable:35 led off
+   4.375 --> info
+   4.469 <-- info
+   4.469 <-- dbg read_line:95 got info
+   4.469 <-- pico-sdk: 2.3.0
+   4.469 <-- project: 211-command-usb
+   4.469 <-- repo: https://github.com/wodocanal/es-student
+   4.469 <-- board: pico
+   4.469 <-- serial: E6637C05E760A026
+   4.469 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   6.484 --> ping
+   6.562 <-- ping
+   6.562 <-- dbg read_line:95 got ping
+   6.562 <-- pong
+   8.562 --> nosuchcommand
+   8.844 <-- nosuchcommand
+   8.844 <-- dbg read_line:95 got nosuchcommand
+   8.844 <-- err handle_command:76 unknown command: nosuchcommand
+итог: отправлено команд 5, принято строк 20

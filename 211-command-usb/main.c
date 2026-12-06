@@ -1,4 +1,5 @@
 #include <string.h>
+#include "command.h"
 #include "device.h"
 #include "log.h"
 #include "pico/stdlib.h"
@@ -22,30 +23,57 @@ bool get_button_debounce(uint pin)
 char line[LINE_SIZE];
 uint line_length = 0;
 
+static void cmd_enable(void)
+{
+    led_set(true);
+    LOG_INF("led on\n");
+}
+
+static void cmd_disable(void)
+{
+    led_set(false);
+    LOG_INF("led off\n");
+}
+
+static void cmd_info(void)
+{
+    device_info();
+}
+
+static void cmd_version(void)
+{
+    log_version();
+}
+
+static void cmd_ping(void)
+{
+    printf("pong\n");
+}
+
+const struct command_t commands[] = {
+    { "enable", cmd_enable },
+    { "disable", cmd_disable },
+    { "info", cmd_info },
+    { "version", cmd_version },
+    { "ping", cmd_ping },
+};
+
 void handle_command(const char *command)
 {
-    if (strcmp(command, "info") == 0)
+    for (uint i = 0; i < COMMAND_COUNT; i++)
     {
-        device_info();
+        if (strcmp(command, commands[i].name) == 0)
+        {
+            if (commands[i].handler != NULL)
+            {
+                commands[i].handler();
+            }
+
+            return;
+        }
     }
-    else if (strcmp(command, "version") == 0)
-    {
-        log_version();
-    }
-    else if (strcmp(command, "enable") == 0)
-    {
-        led_set(true);
-        LOG_INF("led %s\n", led_is_on() ? "on" : "off");
-    }
-    else if (strcmp(command, "disable") == 0)
-    {
-        led_set(false);
-        LOG_INF("led %s\n", led_is_on() ? "on" : "off");
-    }
-    else
-    {
-        LOG_ERR("unknown command: %s\n", command);
-    }
+
+    LOG_ERR("unknown command: %s\n", command);
 }
 
 void read_line(void)
