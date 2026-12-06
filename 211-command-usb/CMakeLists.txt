@@ -11,6 +11,7 @@ pico_sdk_init()
 
 add_executable(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/main.c
+    memory/memory.c
     led/led.c
     logging/log.c
     device/device.c
@@ -37,3 +38,5 @@ target_include_directories(${PROJECT_NAME} PRIVATE device)
 
 target_link_libraries(${PROJECT_NAME} pico_unique_id)
 target_compile_definitions(${PROJECT_NAME} PRIVATE DEVICE_BOARD="${PICO_BOARD}")
+
+target_include_directories(${PROJECT_NAME} PRIVATE memory .)

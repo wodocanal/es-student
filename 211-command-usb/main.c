@@ -1,5 +1,6 @@
 #include <string.h>
 #include "command.h"
+#include "memory.h"
 #include "device.h"
 #include "log.h"
 #include "pico/stdlib.h"
@@ -55,6 +56,7 @@ const struct command_t commands[] = {
     { "disable", cmd_disable },
     { "info", cmd_info },
     { "version", cmd_version },
+    { "mem_info", mem_info },
     { "ping", cmd_ping },
 };
 
