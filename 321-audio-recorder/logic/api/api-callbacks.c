@@ -165,7 +165,7 @@ static void print_block(const uint16_t *samples, uint32_t count, uint32_t elapse
     printf("dma_cap: %u samples in %u us, expected %u us, min %u max %u mean %.1f\n",
            (unsigned)count,(unsigned)elapsed,(unsigned)((uint64_t)count*1000000/PLATFORM_SAMPLE_RATE_HZ),min,max,(double)sum/count);
 }
-static void dma_cap(const command_t *cmd) {
+static void cmd_dma_cap(const command_t *cmd) {
     uint32_t n;
     if (cmd->argc != 1 || !parse_u32(cmd->argv[0], &n)) puts("error: usage dma_cap <N>");
     else if (!n || n > PLATFORM_BLOCK_MAX) puts("error: N must be 1..8192");
@@ -221,7 +221,7 @@ const api_command_t commands[] = {
     {"wdt_enable","enable watchdog",wdt_enable,true},
     {"stream_start","start ADC stream",stream_start,true},
     {"stream_stop","stop ADC stream",stream_stop},
-    {"dma_cap","capture ADC block",dma_cap,true},
+    {"dma_cap","capture ADC block",cmd_dma_cap,true},
     {"cap_start","start timer capture",cap_start,true},
     {"cap_dump","print captured samples",cap_dump},
     {"timer_blink_start", "start timer blink", timer_start, true},
@@ -244,6 +244,7 @@ const api_command_t commands[] = {
 };
 
 const size_t command_count = sizeof(commands) / sizeof(commands[0]);
+
 
 
 
