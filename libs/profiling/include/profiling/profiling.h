@@ -4,7 +4,7 @@
 #ifndef PROFILING_ENABLED
 #define PROFILING_ENABLED 1
 #endif
-#define PROFILING_CAPACITY 6
+#define PROFILING_CAPACITY 7
 typedef struct {
     const char *name;
     uint64_t count;
@@ -21,6 +21,7 @@ void profiling_stop(uint32_t id);
 #endif
 bool profiling_get(uint32_t id, profiling_result_t *result);
 void profiling_reset(void);
+
 
 
 

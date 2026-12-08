@@ -171,7 +171,32 @@ static void dma_cap(const command_t *cmd) {
     else if (!n || n > PLATFORM_BLOCK_MAX) puts("error: N must be 1..8192");
     else if (telemetry_task_get_state() == TELEMETRY_STATE_RUN || !block_task_start(n,print_block)) puts("error: adc busy");
 }
+void api_send_frame(const stream_header_t *header, const uint8_t *data, uint32_t bytes)
+{
+    // байты заголовка и отсчётов как они лежат в памяти
+    platform_write(header, sizeof(*header));
+    platform_write(data, bytes);
+}
+
+static void stream_start(const command_t *cmd) {
+    uint32_t bits = 16;
+    if (cmd->argc > 1 || (cmd->argc && !parse_u32(cmd->argv[0], &bits)) || (bits != 8 && bits != 16))
+        puts("error: usage stream_start [8|16]");
+    else if (telemetry_task_get_state() == TELEMETRY_STATE_RUN || !stream_task_start(bits)) puts("error: adc busy");
+    else {
+        platform_blink_start(250);
+        printf("stream: started, 44100 Hz, %u bit\n", (unsigned)bits);
+    }
+}
+static void stream_stop(const command_t *cmd) {
+    stream_task_stop();
+    platform_blink_stop();
+    printf("stream: stopped, %u frames, %u samples, %u overruns\n",
+           (unsigned)stream_task_get_frames(), (unsigned)stream_task_get_samples(), (unsigned)stream_task_get_overruns());
+}
 const api_command_t commands[] = {
+    {"stream_start","start ADC stream",stream_start,true},
+    {"stream_stop","stop ADC stream",stream_stop},
     {"dma_cap","capture ADC block",dma_cap,true},
     {"cap_start","start timer capture",cap_start,true},
     {"cap_dump","print captured samples",cap_dump},
@@ -195,6 +220,7 @@ const api_command_t commands[] = {
 };
 
 const size_t command_count = sizeof(commands) / sizeof(commands[0]);
+
 
 
 

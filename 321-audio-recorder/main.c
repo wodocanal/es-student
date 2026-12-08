@@ -9,7 +9,7 @@
 #include "platform.h"
 #include "led-task.h"
 
-enum stopwatch_id { LOOP, COMMAND, LED, BUTTON, PI, TELEMETRY };
+enum stopwatch_id { LOOP, COMMAND, LED, BUTTON, PI, TELEMETRY, STREAM };
 
 int main(void) {
     platform_init();
@@ -22,6 +22,8 @@ int main(void) {
     profiling_stopwatch_init(PI, "pi");
     profiling_stopwatch_init(TELEMETRY, "telemetry");
     telemetry_task_init(api_print_telemetry);
+    stream_task_init(api_send_frame);
+    profiling_stopwatch_init(STREAM,"stream");
     led_task_init();
     button_task_init(led_task_next_state);
     while (true) {
@@ -43,8 +45,12 @@ int main(void) {
         telemetry_task_handle();
         block_task_handle();
         profiling_stop(TELEMETRY);
+        profiling_start(STREAM);
+        stream_task_handle();
+        profiling_stop(STREAM);
         profiling_stop(LOOP);
     }
 }
+
 
 
