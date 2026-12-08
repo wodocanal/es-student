@@ -1,0 +1,11 @@
+#pragma once
+#include "api.h"
+#include <stddef.h>
+typedef struct {
+    const char *name;
+    const char *help;
+    void (*callback)(const command_t *);
+} api_command_t;
+
+extern const api_command_t api_commands[];
+extern const uint32_t api_command_count;
