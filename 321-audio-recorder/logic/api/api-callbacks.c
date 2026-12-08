@@ -194,7 +194,31 @@ static void stream_stop(const command_t *cmd) {
     printf("stream: stopped, %u frames, %u samples, %u overruns\n",
            (unsigned)stream_task_get_frames(), (unsigned)stream_task_get_samples(), (unsigned)stream_task_get_overruns());
 }
+static void cmd_hang(const command_t *command)
+{
+    printf("hang: superloop stopped\n");
+
+    // суперцикл больше не идёт, прерывания приходят как прежде
+    while (1)
+    {
+    }
+}
+
+static void wdt_enable(const command_t *cmd) {
+    uint32_t timeout;
+    if (cmd->argc != 1 || !parse_u32(cmd->argv[0], &timeout)) puts("error: usage wdt_enable <timeout_ms>");
+    else if (!platform_watchdog_enable(timeout)) puts("error: timeout_ms must be 1..8388");
+    else printf("wdt: enabled, timeout %u ms\n", (unsigned)timeout);
+}
+static void reset_reason(const command_t *cmd) {
+    uint32_t restarts;
+    bool watchdog = platform_watchdog_caused_reset(&restarts);
+    printf("reset: %s, restarts %u\n", watchdog ? "watchdog" : "other", (unsigned)restarts);
+}
 const api_command_t commands[] = {
+    {"hang","stop superloop",cmd_hang},
+    {"reset_reason","show reset cause",reset_reason},
+    {"wdt_enable","enable watchdog",wdt_enable,true},
     {"stream_start","start ADC stream",stream_start,true},
     {"stream_stop","stop ADC stream",stream_stop},
     {"dma_cap","capture ADC block",dma_cap,true},
@@ -220,6 +244,7 @@ const api_command_t commands[] = {
 };
 
 const size_t command_count = sizeof(commands) / sizeof(commands[0]);
+
 
 
 

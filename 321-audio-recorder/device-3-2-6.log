@@ -1,0 +1,82 @@
+задание: 3.2.6
+проект: 321-audio-recorder
+устройство: 2e8a:000a
+серийный номер: E6637C05E760A026
+порт: COM3
+начало: 2026-12-08T23:50:46
+   0.000 --> 
+   0.500 --> help
+   0.500 <-- help
+   0.500 <-- help             list of commands
+   0.500 <-- hang             stop superloop
+   0.500 <-- reset_reason     show reset cause
+   0.500 <-- wdt_enable       enable watchdog
+   0.500 <-- stream_start     start ADC stream
+   0.500 <-- stream_stop      stop ADC stream
+   0.500 <-- dma_cap          capture ADC block
+   0.500 <-- cap_start        start timer capture
+   0.500 <-- cap_dump         print captured samples
+   0.500 <-- timer_blink_start start timer blink
+   0.500 <-- timer_blink_stop stop timer blink
+   0.500 <-- tm_start         start telemetry
+   0.500 <-- tm_stop          stop telemetry
+   0.500 <-- get_temp         measure chip temperature
+   0.500 <-- get_voltage      measure voltage on GP26
+   0.500 <-- led_enable       enable LED
+   0.500 <-- led_disable      disable LED
+   0.500 <-- led_blink        blink LED
+   0.500 <-- led_period       set period in milliseconds
+   0.500 <-- button           button state and press count
+   0.500 <-- info             device passport
+   0.563 <-- uptime           time since reset
+   0.563 <-- pi_start         start calculation
+   0.563 <-- pi               calculation result
+   0.563 <-- profiling        superloop iteration: average and maximum
+   0.563 <-- profiling_reset  reset maximum iteration
+   1.500 --> info
+   1.547 <-- info
+   1.547 <-- name: es-audio-recorder
+   1.547 <-- version: 1.0.0
+   1.547 <-- project: 321-audio-recorder
+   1.547 <-- repo: https://github.com/wodocanal/es-student
+   1.547 <-- board: pico
+   1.547 <-- serial: E6637C05E760A026
+   1.547 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.547 <-- pico-sdk: 2.3.0
+   2.500 --> reset_reason
+   2.547 <-- reset_reason
+   2.547 <-- reset: other, restarts 0
+   3.047 --> wdt_enable 9000
+   3.109 <-- wdt_enable 9000
+   3.109 <-- error: timeout_ms must be 1..8388
+   3.547 --> wdt_enable 2000
+   3.594 <-- wdt_enable 2000
+   3.594 <-- wdt: enabled, timeout 2000 ms
+   4.094 --> uptime
+   4.141 <-- uptime
+   4.141 <-- uptime: 7002 ms
+   7.109 --> uptime
+   7.172 <-- uptime
+   7.172 <-- uptime: 10015 ms
+   7.625 --> hang
+   7.672 <-- hang
+   7.672 <-- hang: superloop stopped
+   8.688 --- ждём перезапуска платы
+  10.531 --- плата снова на связи
+  10.531 --> reset_reason
+  10.594 <-- reset_reason
+  10.594 <-- reset: watchdog, restarts 1
+  11.063 --> uptime
+  11.109 <-- uptime
+  11.109 <-- uptime: 1404 ms
+  11.563 --> info
+  11.609 <-- info
+  11.609 <-- name: es-audio-recorder
+  11.609 <-- version: 1.0.0
+  11.609 <-- project: 321-audio-recorder
+  11.609 <-- repo: https://github.com/wodocanal/es-student
+  11.609 <-- board: pico
+  11.609 <-- serial: E6637C05E760A026
+  11.609 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+  11.609 <-- pico-sdk: 2.3.0
+итог: отправлено кадров 12, принято строк 61

@@ -49,8 +49,10 @@ int main(void) {
         stream_task_handle();
         profiling_stop(STREAM);
         profiling_stop(LOOP);
+        platform_watchdog_feed();
     }
 }
+
 
 
 
