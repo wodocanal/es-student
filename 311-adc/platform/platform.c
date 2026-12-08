@@ -1,0 +1,30 @@
+#include "platform.h"
+#include "pico/stdlib.h"
+#include "hardware/adc.h"
+
+#define ADC_PIN 26
+#define ADC_CHANNEL 0
+#define ADC_VREF_V 3.3f
+#define ADC_LEVELS 4096
+static const uint button_pin = 15;
+void platform_init(void)
+{
+    stdio_init_all();
+    gpio_init(PICO_DEFAULT_LED_PIN);
+    gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);
+    gpio_init(button_pin);
+    gpio_set_dir(button_pin, GPIO_IN);
+    gpio_pull_up(button_pin);
+    adc_init();
+    adc_gpio_init(ADC_PIN);
+}
+void platform_led_set(bool on) { gpio_put(PICO_DEFAULT_LED_PIN, on); }
+bool platform_button_read(void) { return !gpio_get(button_pin); }
+
+
+
+float platform_voltage_read(void)
+{
+    adc_select_input(ADC_CHANNEL);
+    return adc_read() * ADC_VREF_V / ADC_LEVELS;
+}
