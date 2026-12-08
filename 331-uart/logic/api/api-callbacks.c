@@ -179,7 +179,32 @@ static void cmd_parity(const command_t *cmd) {
     platform_uart_parity_set(PLATFORM_UART1, tx);
     printf("parity: uart0 %s, uart1 %s\n", cmd->argv[0], cmd->argv[1]);
 }
+enum { BLOCK_SIZE = 64 };
+static uint8_t block_data[BLOCK_SIZE];
+static bool block_irq;
+
+static void print_block(const uint8_t *data, size_t size, uint32_t errors) {
+    platform_uart_rx_irq_set(false);
+    bool match = size && size <= BLOCK_SIZE && memcmp(data, block_data, size) == 0;
+    printf("block %s: %u/%u %s,", block_irq ? "irq" : "poll", (unsigned)size,
+           BLOCK_SIZE, match ? "match" : "mismatch");
+    print_errors(errors);
+}
+static void cmd_block(const command_t *cmd) {
+    if (cmd->argc != 1 || (strcmp(cmd->argv[0], "irq") && strcmp(cmd->argv[0], "poll"))) {
+        puts("error: usage block irq|poll");
+        return;
+    }
+    for (size_t i = 0; i < BLOCK_SIZE; ++i) block_data[i] = (uint8_t)i;
+    if (!uart_task_start(PLATFORM_UART1, PLATFORM_UART0, block_data, BLOCK_SIZE, print_block)) {
+        puts("error: uart is busy");
+        return;
+    }
+    block_irq = strcmp(cmd->argv[0], "irq") == 0;
+    platform_uart_rx_irq_set(block_irq);
+}
 const api_command_t commands[] = {
+    {"block", "receive 64 bytes: block irq|poll", cmd_block, true},
     {"link","round trip between UARTs",cmd_send,true},
     {"baud_shift","shift UART1 baud by percent",cmd_baud_shift,true},
     {"text","send 32 characters",cmd_text},
