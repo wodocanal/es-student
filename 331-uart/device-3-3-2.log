@@ -1,0 +1,61 @@
+задание: 3.3.2
+проект: 331-uart
+устройство: 2e8a:000a
+серийный номер: E6637C05E760A026
+порт: COM3
+начало: 2026-12-09T00:07:41
+   0.000 --> 
+   0.500 --> help
+   0.500 <-- help
+   0.500 <-- help             list of commands
+   0.500 <-- echo             send text through UART
+   0.500 <-- loop             select UART loop
+   0.500 <-- led_enable       enable LED
+   0.500 <-- led_disable      disable LED
+   0.500 <-- led_blink        blink LED
+   0.500 <-- led_period       set period in milliseconds
+   0.500 <-- button           button state and press count
+   0.500 <-- info             device passport
+   0.500 <-- uptime           time since reset
+   0.500 <-- pi_start         start calculation
+   0.500 <-- pi               calculation result
+   0.500 <-- profiling        superloop iteration: average and maximum
+   0.547 <-- profiling_reset  reset maximum iteration
+   1.516 --> info
+   1.578 <-- info
+   1.578 <-- name: es-instrument
+   1.578 <-- version: 1.0.0
+   1.578 <-- project: 331-uart
+   1.578 <-- repo: https://github.com/wodocanal/es-student
+   1.578 <-- board: pico
+   1.578 <-- serial: E6637C05E760A026
+   1.578 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.578 <-- pico-sdk: 2.3.0
+   2.532 --> loop internal
+   2.594 <-- loop internal
+   2.594 <-- loop: internal
+   3.032 --> echo ping
+   3.078 <-- echo ping
+   3.078 <-- rx: ping err: none
+   3.532 --> echo 0123456789ABCDEFGHIJKLMNOPQRSTUV
+   3.594 <-- echo 0123456789ABCDEFGHIJKLMNOPQRSTUV
+   3.594 <-- rx: 0123456789ABCDEFGHIJKLMNOPQRSTUV err: none
+   4.032 --> loop pins
+   4.094 <-- loop pins
+   4.094 <-- loop: pins
+   4.563 --> echo ping
+   4.625 <-- echo ping
+   4.625 <-- rx: ping err: none
+   5.063 --> echo 0123456789ABCDEFGHIJKLMNOPQRSTUV
+   5.125 <-- echo 0123456789ABCDEFGHIJKLMNOPQRSTUV
+   5.125 <-- rx: 0123456789ABCDEFGHIJKLMNOPQRSTUV err: none
+   5.578 --> echo 0123456789ABCDEFGHIJKLMNOPQRSTUVW
+   5.625 <-- echo 0123456789ABCDEFGHIJKLMNOPQRSTUVW
+   5.625 <-- error: text longer than 32
+   6.125 --> echo
+   6.172 <-- echo
+   6.172 <-- error: usage echo <text>
+   6.672 --> loop xx
+   6.735 <-- loop xx
+   6.735 <-- error: usage loop internal|pins
+итог: отправлено кадров 12, принято строк 42
