@@ -8,7 +8,7 @@
 #include "platform.h"
 #include "led-task.h"
 
-enum stopwatch_id { LOOP, COMMAND, LED, BUTTON, PI };
+enum stopwatch_id { LOOP, COMMAND, LED, BUTTON, PI, TELEMETRY };
 
 int main(void) {
     platform_init();
@@ -19,6 +19,8 @@ int main(void) {
     profiling_stopwatch_init(LED, "led");
     profiling_stopwatch_init(BUTTON, "button");
     profiling_stopwatch_init(PI, "pi");
+    profiling_stopwatch_init(TELEMETRY, "telemetry");
+    telemetry_task_init(api_print_telemetry);
     led_task_init();
     button_task_init(led_task_next_state);
     while (true) {
@@ -36,6 +38,10 @@ int main(void) {
         const command_t *command = stdio_text_protocol_handle();
         if (command) api_handle(command);
         profiling_stop(COMMAND);
+        profiling_start(TELEMETRY);
+        telemetry_task_handle();
+        profiling_stop(TELEMETRY);
         profiling_stop(LOOP);
     }
 }
+

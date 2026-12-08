@@ -20,3 +20,5 @@ pico_enable_stdio_uart(${PROJECT_NAME} 0)
 pico_add_extra_outputs(${PROJECT_NAME})
 
 
+target_sources(logic PRIVATE logic/telemetry-task/telemetry-task.c)
+target_include_directories(logic PUBLIC logic/telemetry-task)

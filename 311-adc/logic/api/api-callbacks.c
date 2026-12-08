@@ -104,7 +104,23 @@ static void get_temp(const command_t *command)
     printf("temp: %.1f C\n", (double)platform_temp_read());
 }
 
+void api_print_telemetry(const telemetry_record_t *r) {
+    printf("tm: %llu %.3f %.1f\n", r->time_us, r->voltage_v, r->temp_c);
+}
+static void tm_start(const command_t *cmd) {
+    uint32_t period = 100;
+    if (cmd->argc > 1 || (cmd->argc && !parse_u32(cmd->argv[0], &period)))
+        puts("error: usage tm_start [<period_ms>]");
+    else if (!telemetry_task_start(period)) puts("error: period_ms must be at least 10");
+    else printf("telemetry: started, period %u ms\n", (unsigned)period);
+}
+static void tm_stop(const command_t *cmd) {
+    telemetry_task_stop();
+    puts("telemetry: stopped");
+}
 const api_command_t commands[] = {
+    {"tm_start", "start telemetry", tm_start, true},
+    {"tm_stop", "stop telemetry", tm_stop},
     {"get_temp", "measure chip temperature", get_temp},
     {"get_voltage", "measure voltage on GP26", get_voltage},
     {"led_enable", "enable LED", led_command, true},
@@ -121,6 +137,7 @@ const api_command_t commands[] = {
 };
 
 const size_t command_count = sizeof(commands) / sizeof(commands[0]);
+
 
 
 
