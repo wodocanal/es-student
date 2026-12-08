@@ -96,11 +96,13 @@ static void button_status(const command_t *command)
 }
 static void get_voltage(const command_t *command)
 {
+    if (platform_adc_busy()) { puts("error: adc busy"); return; }
     printf("voltage: %.3f V\n", (double)platform_voltage_read());
 }
 
 static void get_temp(const command_t *command)
 {
+    if (platform_adc_busy()) { puts("error: adc busy"); return; }
     printf("temp: %.1f C\n", (double)platform_temp_read());
 }
 
@@ -108,6 +110,7 @@ void api_print_telemetry(const telemetry_record_t *r) {
     printf("tm: %llu %.3f %.1f\n", r->time_us, r->voltage_v, r->temp_c);
 }
 static void tm_start(const command_t *cmd) {
+    if (platform_adc_busy()) { puts("error: adc busy"); return; }
     uint32_t period = 100;
     if (cmd->argc > 1 || (cmd->argc && !parse_u32(cmd->argv[0], &period)))
         puts("error: usage tm_start [<period_ms>]");
@@ -128,7 +131,32 @@ static void timer_start(const command_t *cmd) {
 static void timer_stop(const command_t *cmd) {
     printf("timer_blink: stopped, %u toggles\n", (unsigned)platform_blink_stop());
 }
+static void cap_start(const command_t *cmd) {
+    uint32_t n, period;
+    if (cmd->argc != 2 || !parse_u32(cmd->argv[0], &n) || !parse_u32(cmd->argv[1], &period))
+        puts("error: usage cap_start <N> <period_us>");
+    else if (!n || n > PLATFORM_CAPTURE_MAX || period < 10)
+        puts("error: N must be 1..2000, period_us at least 10");
+    else if (telemetry_task_get_state() == TELEMETRY_STATE_RUN || !platform_capture_start(n, period))
+        puts("error: adc busy");
+    else printf("capture: started, %u samples, period %u us\n", (unsigned)n, (unsigned)period);
+}
+static void cap_dump(const command_t *cmd) {
+    if (!platform_capture_done()) { puts("error: no capture"); return; }
+    platform_capture_t cap;
+    platform_capture_get(&cap);
+    printf("capture: %u samples, period %u us, interval %u..%u us, handler %.1f %%\n",
+           (unsigned)cap.count, (unsigned)cap.period_us, (unsigned)cap.min_interval_us,
+           (unsigned)cap.max_interval_us, cap.handler_percent);
+    for (unsigned i=0; i<cap.count; ++i) {
+        if (i%16 == 0) printf("cap:");
+        printf(" %u", cap.samples[i]);
+        if (i%16 == 15 || i+1 == cap.count) putchar(10);
+    }
+}
 const api_command_t commands[] = {
+    {"cap_start","start timer capture",cap_start,true},
+    {"cap_dump","print captured samples",cap_dump},
     {"timer_blink_start", "start timer blink", timer_start, true},
     {"timer_blink_stop", "stop timer blink", timer_stop},
     {"tm_start", "start telemetry", tm_start, true},
@@ -149,6 +177,7 @@ const api_command_t commands[] = {
 };
 
 const size_t command_count = sizeof(commands) / sizeof(commands[0]);
+
 
 
 
