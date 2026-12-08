@@ -8,7 +8,7 @@ add_library(platform STATIC platform/platform.c)
 target_include_directories(platform PUBLIC platform)
 target_link_libraries(platform PRIVATE pico_stdlib hardware_adc)
 add_library(logic STATIC logic/api/api.c logic/api/api-callbacks.c logic/led-task/led-task.c
-    logic/button-task/button-task.c logic/pi-task/pi-task.c)
+    logic/button-task/button-task.c logic/pi-task/pi-task.c logic/telemetry-task/telemetry-task.c)
 target_include_directories(logic PUBLIC logic/api logic/led-task logic/button-task logic/pi-task PRIVATE .)
 target_link_libraries(logic PUBLIC stdio-text-protocol PRIVATE device profiling systime platform)
 target_compile_options(logic PRIVATE -Wall)
@@ -20,5 +20,6 @@ pico_enable_stdio_uart(${PROJECT_NAME} 0)
 pico_add_extra_outputs(${PROJECT_NAME})
 
 
-target_sources(logic PRIVATE logic/telemetry-task/telemetry-task.c)
+
 target_include_directories(logic PUBLIC logic/telemetry-task)
+
