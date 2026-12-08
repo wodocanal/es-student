@@ -1,0 +1,46 @@
+задание: 3.1.2
+проект: 311-adc
+устройство: 2e8a:000a
+серийный номер: E6637C05E760A026
+порт: COM3
+начало: 2026-12-08T23:41:20
+   0.000 --> 
+   0.516 --> help
+   0.516 <-- help
+   0.516 <-- help             list of commands
+   0.516 <-- get_temp         measure chip temperature
+   0.516 <-- get_voltage      measure voltage on GP26
+   0.516 <-- led_enable       enable LED
+   0.516 <-- led_disable      disable LED
+   0.516 <-- led_blink        blink LED
+   0.516 <-- led_period       set period in milliseconds
+   0.516 <-- button           button state and press count
+   0.516 <-- info             device passport
+   0.516 <-- uptime           time since reset
+   0.516 <-- pi_start         start calculation
+   0.516 <-- pi               calculation result
+   0.516 <-- profiling        superloop iteration: average and maximum
+   0.578 <-- profiling_reset  reset maximum iteration
+   1.563 --> info
+   1.610 <-- info
+   1.610 <-- name: es-adc
+   1.610 <-- version: 1.0.0
+   1.610 <-- project: 311-adc
+   1.610 <-- repo: https://github.com/wodocanal/es-student
+   1.610 <-- board: pico
+   1.610 <-- serial: E6637C05E760A026
+   1.610 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.610 <-- pico-sdk: 2.3.0
+   2.594 --> get_temp
+   2.656 <-- get_temp
+   2.656 <-- temp: 27.6 C
+   3.641 --> get_temp
+   3.688 <-- get_temp
+   3.688 <-- temp: 27.6 C
+   4.641 --> get_temp
+   4.688 <-- get_temp
+   4.688 <-- temp: 27.6 C
+   5.656 --> get_voltage
+   5.719 <-- get_voltage
+   5.719 <-- voltage: 3.299 V
+итог: отправлено кадров 7, принято строк 32

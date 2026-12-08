@@ -99,7 +99,13 @@ static void get_voltage(const command_t *command)
     printf("voltage: %.3f V\n", (double)platform_voltage_read());
 }
 
+static void get_temp(const command_t *command)
+{
+    printf("temp: %.1f C\n", (double)platform_temp_read());
+}
+
 const api_command_t commands[] = {
+    {"get_temp", "measure chip temperature", get_temp},
     {"get_voltage", "measure voltage on GP26", get_voltage},
     {"led_enable", "enable LED", led_command, true},
     {"led_disable", "disable LED", led_command, true},
@@ -115,5 +121,6 @@ const api_command_t commands[] = {
 };
 
 const size_t command_count = sizeof(commands) / sizeof(commands[0]);
+
 
 
