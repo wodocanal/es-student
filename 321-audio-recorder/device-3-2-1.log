@@ -1,0 +1,75 @@
+задание: 3.2.1
+проект: 321-audio-recorder
+устройство: 2e8a:000a
+серийный номер: E6637C05E760A026
+порт: COM3
+начало: 2026-12-08T23:46:16
+   0.000 --> 
+   0.500 --> help
+   0.500 <-- help
+   0.500 <-- help             list of commands
+   0.500 <-- timer_blink_start start timer blink
+   0.500 <-- timer_blink_stop stop timer blink
+   0.500 <-- tm_start         start telemetry
+   0.500 <-- tm_stop          stop telemetry
+   0.500 <-- get_temp         measure chip temperature
+   0.500 <-- get_voltage      measure voltage on GP26
+   0.500 <-- led_enable       enable LED
+   0.500 <-- led_disable      disable LED
+   0.500 <-- led_blink        blink LED
+   0.500 <-- led_period       set period in milliseconds
+   0.500 <-- button           button state and press count
+   0.500 <-- info             device passport
+   0.547 <-- uptime           time since reset
+   0.547 <-- pi_start         start calculation
+   0.547 <-- pi               calculation result
+   0.547 <-- profiling        superloop iteration: average and maximum
+   0.547 <-- profiling_reset  reset maximum iteration
+   1.532 --> info
+   1.594 <-- info
+   1.594 <-- name: es-audio-recorder
+   1.594 <-- version: 1.0.0
+   1.594 <-- project: 321-audio-recorder
+   1.594 <-- repo: https://github.com/wodocanal/es-student
+   1.594 <-- board: pico
+   1.594 <-- serial: E6637C05E760A026
+   1.594 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.594 <-- pico-sdk: 2.3.0
+   2.532 --> timer_blink_start 250
+   2.578 <-- timer_blink_start 250
+   2.578 <-- timer_blink: started, period 250 ms
+   3.563 --> pi_start 3000000
+   3.625 <-- pi_start 3000000
+   3.625 <-- pi: started, 3000000 terms
+   4.610 --> uptime
+   4.657 <-- uptime
+   4.657 <-- uptime: 8052 ms
+   5.610 --> info
+   5.657 <-- info
+   5.657 <-- name: es-audio-recorder
+   5.657 <-- version: 1.0.0
+   5.657 <-- project: 321-audio-recorder
+   5.657 <-- repo: https://github.com/wodocanal/es-student
+   5.657 <-- board: pico
+   5.657 <-- serial: E6637C05E760A026
+   5.657 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   5.657 <-- pico-sdk: 2.3.0
+   6.610 --> pi
+   6.657 <-- pi
+   6.657 <-- pi: running
+   8.625 --> timer_blink_stop
+   8.672 <-- timer_blink_stop
+   8.672 <-- timer_blink: stopped, 24 toggles
+   9.688 --> timer_blink_start 100
+   9.750 <-- timer_blink_start 100
+   9.750 <-- timer_blink: started, period 100 ms
+  11.719 --> timer_blink_stop
+  11.766 <-- timer_blink_stop
+  11.766 <-- timer_blink: stopped, 20 toggles
+  12.719 --> timer_blink_start 5
+  12.766 <-- timer_blink_start 5
+  12.766 <-- error: period_ms must be 10..60000
+  13.219 --> timer_blink_start
+  13.266 <-- timer_blink_start
+  13.266 <-- error: usage timer_blink_start <period_ms>
+итог: отправлено кадров 13, принято строк 55
