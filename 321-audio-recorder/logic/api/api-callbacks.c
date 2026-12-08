@@ -1,3 +1,4 @@
+#include "block-task.h"
 #include "api-commands.h"
 #include "platform.h"
 #include "firmware.h"
@@ -154,7 +155,24 @@ static void cap_dump(const command_t *cmd) {
         if (i%16 == 15 || i+1 == cap.count) putchar(10);
     }
 }
+static void print_block(const uint16_t *samples, uint32_t count, uint32_t elapsed) {
+    unsigned min = samples[0], max = samples[0], sum = 0;
+    for (unsigned i=0; i<count; ++i) {
+        if (min > samples[i]) min = samples[i];
+        if (max < samples[i]) max = samples[i];
+        sum += samples[i];
+    }
+    printf("dma_cap: %u samples in %u us, expected %u us, min %u max %u mean %.1f\n",
+           (unsigned)count,(unsigned)elapsed,(unsigned)((uint64_t)count*1000000/PLATFORM_SAMPLE_RATE_HZ),min,max,(double)sum/count);
+}
+static void dma_cap(const command_t *cmd) {
+    uint32_t n;
+    if (cmd->argc != 1 || !parse_u32(cmd->argv[0], &n)) puts("error: usage dma_cap <N>");
+    else if (!n || n > PLATFORM_BLOCK_MAX) puts("error: N must be 1..8192");
+    else if (telemetry_task_get_state() == TELEMETRY_STATE_RUN || !block_task_start(n,print_block)) puts("error: adc busy");
+}
 const api_command_t commands[] = {
+    {"dma_cap","capture ADC block",dma_cap,true},
     {"cap_start","start timer capture",cap_start,true},
     {"cap_dump","print captured samples",cap_dump},
     {"timer_blink_start", "start timer blink", timer_start, true},
@@ -177,6 +195,7 @@ const api_command_t commands[] = {
 };
 
 const size_t command_count = sizeof(commands) / sizeof(commands[0]);
+
 
 
 

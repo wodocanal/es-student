@@ -1,0 +1,62 @@
+задание: 3.2.3
+проект: 321-audio-recorder
+устройство: 2e8a:000a
+серийный номер: E6637C05E760A026
+порт: COM3
+начало: 2026-12-08T23:48:31
+   0.000 --> 
+   0.531 --> help
+   0.531 <-- help
+   0.531 <-- help             list of commands
+   0.531 <-- dma_cap          capture ADC block
+   0.531 <-- cap_start        start timer capture
+   0.531 <-- cap_dump         print captured samples
+   0.531 <-- timer_blink_start start timer blink
+   0.531 <-- timer_blink_stop stop timer blink
+   0.531 <-- tm_start         start telemetry
+   0.531 <-- tm_stop          stop telemetry
+   0.531 <-- get_temp         measure chip temperature
+   0.531 <-- get_voltage      measure voltage on GP26
+   0.531 <-- led_enable       enable LED
+   0.531 <-- led_disable      disable LED
+   0.531 <-- led_blink        blink LED
+   0.531 <-- led_period       set period in milliseconds
+   0.531 <-- button           button state and press count
+   0.531 <-- info             device passport
+   0.531 <-- uptime           time since reset
+   0.531 <-- pi_start         start calculation
+   0.531 <-- pi               calculation result
+   0.531 <-- profiling        superloop iteration: average and maximum
+   0.593 <-- profiling_reset  reset maximum iteration
+   1.531 --> info
+   1.578 <-- info
+   1.578 <-- name: es-audio-recorder
+   1.578 <-- version: 1.0.0
+   1.578 <-- project: 321-audio-recorder
+   1.578 <-- repo: https://github.com/wodocanal/es-student
+   1.578 <-- board: pico
+   1.578 <-- serial: E6637C05E760A026
+   1.578 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.578 <-- pico-sdk: 2.3.0
+   2.562 --> dma_cap 1000
+   2.625 <-- dma_cap 1000
+   2.625 <-- dma_cap: 1000 samples in 22674 us, expected 22675 us, min 4077 max 4095 mean 4095.0
+   3.093 --> dma_cap 4410
+   3.156 <-- dma_cap 4410
+   3.203 <-- dma_cap: 4410 samples in 100001 us, expected 100000 us, min 4060 max 4095 mean 4094.9
+   3.640 --> dma_cap 8192
+   3.703 <-- dma_cap 8192
+   3.875 <-- dma_cap: 8192 samples in 185761 us, expected 185759 us, min 4068 max 4095 mean 4095.0
+   4.156 --> uptime
+   4.203 <-- uptime
+   4.203 <-- uptime: 7214 ms
+   4.703 --> dma_cap 0
+   4.750 <-- dma_cap 0
+   4.750 <-- error: N must be 1..8192
+   5.250 --> dma_cap 9000
+   5.296 <-- dma_cap 9000
+   5.296 <-- error: N must be 1..8192
+   5.750 --> dma_cap
+   5.812 <-- dma_cap
+   5.812 <-- error: usage dma_cap <N>
+итог: отправлено кадров 10, принято строк 45

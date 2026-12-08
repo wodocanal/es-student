@@ -1,3 +1,4 @@
+#include "block-task.h"
 #include "firmware.h"
 #include "device/device.h"
 #include "logging/log.h"
@@ -40,8 +41,10 @@ int main(void) {
         profiling_stop(COMMAND);
         profiling_start(TELEMETRY);
         telemetry_task_handle();
+        block_task_handle();
         profiling_stop(TELEMETRY);
         profiling_stop(LOOP);
     }
 }
+
 
