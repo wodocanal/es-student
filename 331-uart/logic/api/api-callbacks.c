@@ -1,5 +1,6 @@
 #include "api-commands.h"
 #include "uart-task/uart-task.h"
+#include "block-task/block-task.h"
 #include <ctype.h>
 #include "firmware.h"
 #include "systime/systime.h"
@@ -203,7 +204,53 @@ static void cmd_block(const command_t *cmd) {
     block_irq = strcmp(cmd->argv[0], "irq") == 0;
     platform_uart_rx_irq_set(block_irq);
 }
+enum { SCOPE_TEXT_MAX = 4 };
+static uint32_t scope_baud;
+static uint8_t scope_rx[SCOPE_TEXT_MAX];
+static size_t scope_size;
+static uint32_t scope_errors;
+
+static void scope_set_baud(uint32_t baud) {
+    platform_uart_baud_set(PLATFORM_UART0, baud);
+    platform_uart_baud_set(PLATFORM_UART1, baud);
+}
+static void save_scope_rx(const uint8_t *data, size_t size, uint32_t errors) {
+    scope_size = size < sizeof(scope_rx) ? size : sizeof(scope_rx);
+    memcpy(scope_rx, data, scope_size);
+    scope_errors = errors;
+}
+static void print_scope(const uint16_t *samples, uint32_t count, uint32_t elapsed_us) {
+    scope_set_baud(115200);
+    printf("scope: %u samples, %u Hz, %u baud, uart1 ", (unsigned)count,
+           PLATFORM_SAMPLE_RATE_HZ, (unsigned)scope_baud);
+    print_received(scope_rx, scope_size, scope_errors);
+    for (uint32_t i = 0; i < count; ++i)
+        printf("%u%c", (unsigned)samples[i], (i + 1) % 16 ? ' ' : '\n');
+    puts("scope: end");
+    scope_baud = 0;
+}
+static void cmd_scope(const command_t *cmd) {
+    char *end;
+    long baud = cmd->argc == 2 ? strtol(cmd->argv[0], &end, 10) : 0;
+    if (baud < 9600 || baud > 115200 || *end || strlen(cmd->argv[1]) > SCOPE_TEXT_MAX) {
+        puts("error: usage scope <baud> <text>");
+        return;
+    }
+    if (scope_baud || uart_task_busy()) { puts("error: uart is busy"); return; }
+    scope_set_baud(baud);
+    if (!block_task_start(PLATFORM_BLOCK_MAX, print_scope)) {
+        scope_set_baud(115200);
+        puts("error: adc busy");
+        return;
+    }
+    scope_baud = baud;
+    scope_size = 0;
+    scope_errors = 0;
+    uart_task_start(PLATFORM_UART0, PLATFORM_UART1, (const uint8_t *)cmd->argv[1],
+                    strlen(cmd->argv[1]), save_scope_rx);
+}
 const api_command_t commands[] = {
+    {"scope", "UART0 line on ADC: scope <baud> <text>", cmd_scope, true},
     {"block", "receive 64 bytes: block irq|poll", cmd_block, true},
     {"link","round trip between UARTs",cmd_send,true},
     {"baud_shift","shift UART1 baud by percent",cmd_baud_shift,true},

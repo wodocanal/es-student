@@ -1,4 +1,5 @@
 #include "firmware.h"
+#include "block-task/block-task.h"
 #include "device/device.h"
 #include "logging/log.h"
 #include "pi-task.h"
@@ -40,6 +41,7 @@ int main(void) {
         profiling_stop(COMMAND);
         profiling_start(UART);
         uart_task_handle();
+        block_task_handle();
         profiling_stop(UART);
         profiling_stop(LOOP);
     }
