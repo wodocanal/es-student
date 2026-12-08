@@ -1,5 +1,8 @@
 #include "hardware/watchdog.h"
 #include "platform.h"
+#include "hardware/pwm.h"
+#include "hardware/clocks.h"
+#define TONE_PIN 20
 #include "hardware/dma.h"
 #include "hardware/irq.h"
 
@@ -43,6 +46,11 @@ void platform_init(void)
     gpio_pull_up(button_pin);
     block_init();
     stream_init();
+    gpio_set_function(TONE_PIN, GPIO_FUNC_PWM);
+    uint slice = pwm_gpio_to_slice_num(TONE_PIN);
+    pwm_set_clkdiv(slice, clock_get_hz(clk_sys) / 1000000.0f);
+    pwm_set_gpio_level(TONE_PIN, 0);
+    pwm_set_enabled(slice, true);
     adc_init();
     adc_set_temp_sensor_enabled(true);
     adc_gpio_init(ADC_PIN);
@@ -400,3 +408,12 @@ bool platform_watchdog_caused_reset(uint32_t *restarts)
     return watchdog_reset;
 }
 
+
+bool platform_tone_set(uint32_t freq_hz) {
+    if (freq_hz && (freq_hz < 20 || freq_hz > 20000)) return false;
+    if (!freq_hz) { pwm_set_gpio_level(TONE_PIN, 0); return true; }
+    uint32_t period = (1000000 + freq_hz / 2) / freq_hz;
+    pwm_set_wrap(pwm_gpio_to_slice_num(TONE_PIN), period - 1);
+    pwm_set_gpio_level(TONE_PIN, period / 2);
+    return true;
+}

@@ -215,7 +215,15 @@ static void reset_reason(const command_t *cmd) {
     bool watchdog = platform_watchdog_caused_reset(&restarts);
     printf("reset: %s, restarts %u\n", watchdog ? "watchdog" : "other", (unsigned)restarts);
 }
+static void generate_tone(const command_t *cmd) {
+    uint32_t hz;
+    if (cmd->argc != 1 || !parse_u32(cmd->argv[0], &hz)) puts("error: usage generate_tone <Hz>");
+    else if (!platform_tone_set(hz)) puts("error: Hz must be 0 or 20..20000");
+    else if (hz) printf("tone: %u Hz\n", (unsigned)hz);
+    else puts("tone: off");
+}
 const api_command_t commands[] = {
+    {"generate_tone","set PWM tone",generate_tone,true},
     {"hang","stop superloop",cmd_hang},
     {"reset_reason","show reset cause",reset_reason},
     {"wdt_enable","enable watchdog",wdt_enable,true},
@@ -244,6 +252,7 @@ const api_command_t commands[] = {
 };
 
 const size_t command_count = sizeof(commands) / sizeof(commands[0]);
+
 
 
 
